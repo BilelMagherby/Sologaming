@@ -1,0 +1,219 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&display=swap');
+
+:root {
+  /* RGB Gamer Palette */
+  --neon-cyan: #00f3ff;
+  --neon-purple: #bd00ff;
+  --neon-green: #00ff66;
+  --neon-pink: #ff0099;
+  --void-black: #050510;
+  --surface-dark: #121225;
+  --surface-light: #1e1e38;
+
+  --primary-color: var(--neon-cyan);
+  --secondary-color: var(--neon-purple);
+  --accent-color: var(--neon-green);
+
+  --bg-gradient: radial-gradient(circle at 50% 50%, #1a1a3a 0%, #050510 100%);
+
+  /* UI Constants */
+  --hud-border: 2px solid var(--primary-color);
+  --hud-radius: 4px;
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0c0;
+}
+
+body {
+  margin: 0;
+  font-family: 'Rajdhani', sans-serif;
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--void-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--secondary-color);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-color);
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.content {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'Orbitron', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-top: 0;
+}
+
+h1 {
+  font-size: 3rem;
+  text-shadow: 0 0 10px var(--primary-color);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glitch {
+  0% {
+    transform: translate(0);
+  }
+
+  20% {
+    transform: translate(-2px, 2px);
+  }
+
+  40% {
+    transform: translate(-2px, -2px);
+  }
+
+  60% {
+    transform: translate(2px, 2px);
+  }
+
+  80% {
+    transform: translate(2px, -2px);
+  }
+
+  100% {
+    transform: translate(0);
+  }
+}
+
+@keyframes pulse-glow {
+  0% {
+    box-shadow: 0 0 5px var(--primary-color);
+  }
+
+  50% {
+    box-shadow: 0 0 20px var(--primary-color), 0 0 10px var(--secondary-color);
+  }
+
+  100% {
+    box-shadow: 0 0 5px var(--primary-color);
+  }
+}
+
+/* Common Components */
+.gamer-card {
+  background: rgba(30, 30, 56, 0.6);
+  border: 1px solid var(--primary-color);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(5px);
+  clip-path: polygon(0 0,
+      100% 0,
+      100% calc(100% - 20px),
+      calc(100% - 20px) 100%,
+      0 100%);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gamer-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple), var(--neon-green));
+  opacity: 0.7;
+}
+
+.gamer-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+  border-color: var(--neon-green);
+}
+
+.gamer-btn {
+  background: transparent;
+  border: 2px solid var(--primary-color);
+  color: var(--primary-color);
+  font-family: 'Orbitron', sans-serif;
+  padding: 0.8rem 2rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  font-weight: 700;
+  position: relative;
+  overflow: hidden;
+}
+
+.gamer-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: 0.5s;
+}
+
+.gamer-btn:hover {
+  background: var(--primary-color);
+  color: var(--void-black);
+  box-shadow: 0 0 20px var(--primary-color);
+}
+
+.gamer-btn:hover::after {
+  left: 100%;
+}
+
+.gamer-btn.secondary {
+  border-color: var(--secondary-color);
+  color: var(--secondary-color);
+}
+
+.gamer-btn.secondary:hover {
+  background: var(--secondary-color);
+  color: white;
+  box-shadow: 0 0 20px var(--secondary-color);
+}
